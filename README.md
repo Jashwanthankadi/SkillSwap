@@ -1,375 +1,565 @@
-<div align="center">
+# ⚡ SkillSwap – Peer-to-Peer Skill Exchange Platform
 
-# ⚡ SkillSwap
+### Learn, Teach, Swap, and Earn
 
-### *The Modern Hybrid-Economy Peer-to-Peer Skill Exchange Platform*
+SkillSwap is a modern peer-to-peer skill exchange platform that connects people who want to learn new skills with people who are willing to teach them.
 
-**Learn, Teach, Swap, and Earn — Free Barter, Virtual Time-Banking, or Zero-Commission Direct UPI Payments.**
-
----
-
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
-[![Node.js](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![MongoDB](https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Socket.io](https://img.shields.io/badge/RealTime-Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white)](https://socket.io/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-
-[🌐 Live Deployment](#-production-deployment) • [✨ Core Features](#-core-features) • [🪙 Hybrid Economy](#-the-hybrid-exchange-economy) • [🏗 Architecture](#-system-architecture) • [🔌 API Reference](#-api-endpoints-reference) • [🚀 Quick Start](#-getting-started)
-
-</div>
+The platform supports three flexible exchange methods: free skill barter, virtual SkillCredits, and direct UPI payments. It provides a collaborative environment where users can share knowledge, exchange expertise, and learn from one another.
 
 ---
 
-## 📖 Table of Contents
+## 🌟 About the Project
 
-- [🌟 About The Project](#-about-the-project)
-- [✨ Core Features](#-core-features)
-- [🪙 The Hybrid Exchange Economy](#-the-hybrid-exchange-economy)
-- [🏗 System Architecture](#-system-architecture)
-- [💬 WebSocket Real-Time Communication](#-websocket-real-time-communication)
-- [🤖 Interactive FAQ Assistant (Chatbot)](#-interactive-faq-assistant-chatbot)
-- [🛠 Tech Stack & Tools](#-tech-stack--tools)
-- [📊 Database Schema Design](#-database-schema-design)
-- [🔌 API Endpoints Reference](#-api-endpoints-reference)
-- [🚀 Getting Started](#-getting-started)
-- [🔐 Environment Variables](#-environment-variables)
-- [🌐 Production Deployment](#-production-deployment)
-- [🤝 Contributing & License](#-contributing--license)
+SkillSwap is designed to make learning and skill sharing more accessible.
 
----
+Instead of depending only on traditional paid courses, users can exchange their knowledge directly with other users.
 
-## 🌟 About The Project
+The platform introduces a **Hybrid Exchange Economy**:
 
-**SkillSwap** is a community-driven web application designed to remove barriers to learning and mentorship. Rather than restricting users to a single exchange model, SkillSwap introduces a **Hybrid Exchange Economy**:
+1. **Direct Barter:** Users exchange skills with each other without making payments.
+2. **SkillCredits (Time-Banking):** Users earn and spend virtual credits. New users receive 5 free credits during registration.
+3. **Direct UPI Payments:** Mentors can set a reference rate, while learners and mentors agree on a payment amount and complete payment directly through UPI applications.
 
-1. **Direct Barter**: Trade skills 1-on-1 for free (e.g., teach Guitar in exchange for Web Development).
-2. **SkillCredits (Time-Banking)**: Earn and spend virtual credits. Every new user receives **5 free credits** on registration.
-3. **Direct UPI (₹) Payments**: Mentors set a reference base rate and receive direct, zero-platform-fee payments via GPay, PhonePe, Paytm, or BHIM.
-
-The platform guarantees trust through **dual-confirmation completion seals**, **locked settlement gates**, **UTR dispute workflows**, and **verified peer reviews**.
-
----
+The platform also includes session tracking, payment verification workflows, real-time communication, and peer reviews.
 
 ## ✨ Core Features
 
-### 🔄 1. Hybrid Exchange Modes
-- **3-Way Flexible Requests**: Choose between Direct Swap (free), SkillCredits (1 credit), or Custom UPI Amount (₹).
-- **Custom Negotiated Pricing**: Mentors display a base rate as a reference, while learners can propose a total project/course cost.
+### 1. Hybrid Skill Exchange
+- Exchange skills through direct barter.
+- Use virtual SkillCredits for learning sessions.
+- Support negotiated UPI payment amounts.
+- Allow mentors to display reference pricing.
 
-### 🛡️ 2. Trust & Dual-Confirmation Engine
-- **Dual Confirmation**: Both learner and mentor must mark the session complete for it to close.
-- **Payment Settlement Gate**: Completion is programmatically locked until payment is verified or SkillCredits are transferred.
-- **UTR Verification & Rejection**: Learners submit their 12-digit UPI UTR reference; mentors can verify or reject with custom feedback.
-- **Verified Reviews**: Only genuine participants with completed sessions can submit 1–5 star ratings and reviews.
+### 2. User Authentication and Profiles
+- User registration and login.
+- JWT-based authentication.
+- Manage personal profiles and skill information.
+- Add skills offered and skills wanted.
+- Configure UPI details and reference rates.
 
-### 💬 3. WebSocket Real-Time Chat & Session Workspace
-- **Instant Peer-to-Peer Chat**: Room-based WebSockets powered by Socket.io.
-- **Live Typing Indicators**: Real-time visual feedback when the other user is typing.
-- **Dynamic Session Hub**: Displays agreed terms, payment QR code, transaction status, and completion progress.
+### 3. Skill Discovery
+- Explore available skills.
+- Search for skills and mentors.
+- Browse skill listings.
+- Send requests to other users for skill exchange.
 
-### 🪙 4. Virtual Time-Banking Ledger & Wallet
-- **Double-Entry Ledger**: Full transaction history tracking incoming and outgoing credits and UPI payments.
-- **Global Wallet Modal**: Accessible across the entire app with a live balance chip in the navigation bar.
-- **Atomic Operations**: Protected against race conditions using MongoDB `$inc` and conditional locks.
+### 4. Trust and Session Management
+- Learner and mentor confirmation for session completion.
+- Track session and payment status.
+- UTR submission and mentor verification workflows.
+- Reviews and ratings for completed sessions.
 
-### 🤖 5. Guided Assistant & FAQ Bot
-- **Categorized Decision-Tree Bot**: Instant guidance on platform rules, swapping, credit system, safety, and contacts.
-- **Click-Outside Auto-Dismissal**: Minimizes cleanly when interacting with the main workspace.
+### 5. Real-Time Chat
+- Instant peer-to-peer messaging.
+- Private session-based chat rooms.
+- Live typing indicators.
+- Real-time communication using Socket.io.
 
-### 🎨 6. Premium Glassmorphic UI/UX
-- **Dark & Light Mode**: Seamless theme switching with high-contrast, tailored color palettes.
-- **Framer Motion Animations**: Smooth page transitions, modal spring physics, and interactive seals.
+### 6. SkillCredits Wallet
+- View available SkillCredits.
+- Track incoming and outgoing credit transactions.
+- Maintain transaction history.
+- Use credit transfers for eligible skill exchanges.
+
+### 7. Payment Management
+- Direct UPI payment workflow.
+- Submit UTR transaction references.
+- Mentor payment verification or rejection.
+- Track payment settlement status.
+
+### 8. Interactive FAQ Assistant
+- Provides answers to common platform questions.
+- Includes categories for platform basics, mentorship, credits, payment safety, and support.
+- Uses an interactive decision-tree approach.
+
+### 9. Modern User Interface
+- Dark and light themes.
+- Responsive interface.
+- Glassmorphism-inspired design.
+- Smooth animations using Framer Motion.
+- Interactive components and navigation.
 
 ---
 
-## 🪙 The Hybrid Exchange Economy
+## 🪙 Hybrid Exchange Economy
 
-```mermaid
-graph TD
-    A[Learner Browses Explore Page] --> B[Clicks 'Request Swap']
-    B --> C{Select Exchange Mode}
-    
-    C -->|🔄 Direct Swap| D[Free 1-on-1 Barter]
-    C -->|🪙 SkillCredits| E[Virtual 1 Credit Escrow]
-    C -->|💳 Paid UPI| F[Agreed Total Cost in ₹]
-    
-    D --> G[Mentor Accepts Request]
-    E --> G
-    F --> G
-    
-    G --> H[Interactive Session Hub]
-    
-    E --> I[Learner Transfers Credit Atomic Lock]
-    I --> J[Credits Settled ✓]
-    
-    F --> K[Learner Scans QR / Opens UPI App]
-    K --> L[Learner Submits 12-digit UTR]
-    L --> M{Mentor Verifies UTR}
-    M -->|❌ Wrong UTR| N[Mentor Rejects with Reason]
-    N --> K
-    M -->|✅ Confirmed| O[Payment Settled ✓]
-    
-    D --> P[Session Completed by Both Parties]
-    J --> P
-    O --> P
-    
-    P --> Q[Dual-Confirmation Seal Unlocked]
-    Q --> R[Verified Community Review]
-```
+SkillSwap supports three types of exchanges:
+
+| Exchange Mode | Description |
+|---|---|
+| Direct Skill Swap | Two users exchange skills without payment. |
+| SkillCredits | Users exchange services using virtual credits. |
+| UPI Payment | Users agree on an amount and complete payment directly through UPI. |
+
+### Exchange Workflow
+
+1. A learner browses available skills.
+2. The learner selects a mentor.
+3. The learner sends a request.
+4. The exchange method is selected.
+5. The mentor accepts or rejects the request.
+6. Both users interact through the session workspace.
+7. Payment or credit settlement is handled according to the selected exchange method.
+8. Both participants confirm session completion.
+9. Eligible participants can submit reviews.
+
+**Note:** UPI payments are made directly between users. SkillSwap provides the payment reference and verification workflow; it is not described as a payment gateway.
 
 ---
 
 ## 🏗 System Architecture
 
+SkillSwap follows a client-server architecture.
+
 ```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                              CLIENT (Vite + React 18)                   │
-│                                                                         │
-│   Pages: Landing • Explore • Dashboard • Session Hub • Profile         │
-│   Contexts: AuthContext • ThemeContext                                 │
-│   Components: WalletModal (Portal) • PaymentSettlementCard • ChatBot    │
-│   Networking: Centralized API Helper (api.js) • Socket.io-client        │
-└───────────────────┬─────────────────────────────────┬───────────────────┘
-                    │ REST API (Axios)                │ WebSockets (Socket.io)
-                    ▼                                 ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                             SERVER (Node.js + Express)                  │
-│                                                                         │
-│   Middleware: JWT Auth Guard • CORS Policy • Error Handler              │
-│   Controllers: Auth • Skills • Requests • Payments • Messages • Reviews │
-│   Socket Server: Room Join • Peer-to-Peer Chat • Live Typing Broadcast │
-└─────────────────────────────────────┬───────────────────────────────────┘
-                                      │ Mongoose ODM
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                             DATABASE (MongoDB Atlas)                    │
-│                                                                         │
-│   Collections: Users • Skills • Requests • Transactions • Reviews       │
-└─────────────────────────────────────────────────────────────────────────┘
+                 SKILLSWAP PLATFORM
+                         |
+          +--------------+--------------+
+          |                             |
+          v                             v
+    FRONTEND CLIENT               BACKEND SERVER
+     React + Vite                Node.js + Express
+          |                             |
+          | REST API                    | Authentication
+          | Axios                       | Business Logic
+          |                             | API Controllers
+          | WebSockets                  | Socket.io
+          | Socket.io Client            |
+          |                             v
+          |                       MONGODB DATABASE
+          |                         Mongoose ODM
+          |                             |
+          +-----------------------------+
 ```
 
----
+### Frontend Responsibilities
+- User interface and navigation.
+- Authentication and profile management.
+- Skill discovery and requests.
+- Wallet and payment screens.
+- Session workspace and chat.
 
-## 💬 WebSocket Real-Time Communication
-
-SkillSwap uses **Socket.io** for low-latency peer-to-peer session interactions:
-
-| Event Name | Direction | Payload | Description |
-| :--- | :--- | :--- | :--- |
-| `join_room` | Client ➔ Server | `requestId` | User enters private session room |
-| `send_message` | Client ➔ Server | `{ requestId, senderId, text }` | Sends message and persists to database |
-| `receive_message`| Server ➔ Client | `Message Document` | Broadcasts new message to room members |
-| `typing` | Client ➔ Server | `{ requestId, senderId, isTyping }` | Emits user typing status |
-| `user_typing` | Server ➔ Client | `{ senderId, isTyping }` | Renders animated typing pulse |
-
----
-
-## 🤖 Interactive FAQ Assistant (Chatbot)
-
-The floating Chatbot (`client/src/components/ChatBot.jsx`) provides instant answers to common platform questions without requiring an external AI API key:
-
-- **Categories**: SkillSwap Basics, Courses & Mentorship, SkillCredits Rules, Payment Safety, Contact Support.
-- **Interactive Decision Tree**: Users click topics to drill down to specific questions and answers.
-- **UX Features**: Auto-scroll to latest response, animated entry/exit, click-outside auto-collapse.
+### Backend Responsibilities
+- Authentication and authorization.
+- User and skill management.
+- Request and session processing.
+- Payment and SkillCredits workflows.
+- Real-time messaging.
+- Database operations.
 
 ---
 
-## 🛠 Tech Stack & Tools
+## 🛠 Technology Stack
 
-### **Frontend**
-- **Framework**: React 18 with Vite
-- **Routing**: React Router DOM v6
-- **Styling**: Vanilla CSS Design Tokens (Custom Glassmorphism, CSS Modules)
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **HTTP Client**: Axios
-- **Real-Time Client**: Socket.io-client
+### Frontend
 
-### **Backend**
-- **Runtime**: Node.js
-- **Web Framework**: Express.js
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: JWT (JSON Web Tokens) & Bcrypt.js
-- **Real-Time Engine**: Socket.io
-- **File Uploads**: Cloudinary & Multer
+- React 19
+- Vite 7
+- JavaScript
+- React Router DOM 7
+- Axios
+- Tailwind CSS 4
+- Framer Motion
+- Lucide React
+- Socket.io Client
+
+### Backend
+
+- Node.js
+- Express.js
+- JavaScript
+- MongoDB
+- Mongoose ODM
+- JWT Authentication
+- Bcrypt.js
+- Socket.io
+- Multer
+- Cloudinary
+- Nodemailer
+
+### Database
+
+- MongoDB
+- MongoDB Atlas
+- Mongoose ODM
+
+### Tools
+
+- Visual Studio Code
+- Git and GitHub
+- Postman
+- MongoDB Atlas
+- Vercel
+- Render
 
 ---
 
-## 📊 Database Schema Design
+## 📊 Database Design
 
-### 1. `User` Schema
-- `name`, `email`, `password`
-- `avatar`, `bio`, `location`
-- `skillsOffered`, `skillsWanted`
-- `upiId` *(String)*: Mentor's UPI VPA address
-- `hourlyRate` *(Number)*: Base reference rate in ₹
-- `skillCredits` *(Number, default: 5)*: Virtual credit balance
-- `rating`, `reviewsCount`
+The project uses MongoDB collections to manage platform information.
 
-### 2. `Request` Schema
-- `sender` (Learner) & `receiver` (Mentor)
-- `skill` (Ref to Skill)
-- `status`: `['Pending', 'Accepted', 'Rejected', 'Completed']`
-- `exchangeType`: `['SkillSwap', 'SkillCredits', 'PaidUPI']`
-- `agreedAmount` *(Number)*: Total agreed ₹ or Credits
-- `paymentStatus`: `['NotRequired', 'Pending', 'Settling', 'PaidByStudent', 'Settled']`
-- `paymentDetails`: `{ upiId, utrNumber, paidAt, rejectionNote }`
-- `completedBy`: Array of user IDs who confirmed completion
+### 1. User
+Stores user account and profile information.
 
-### 3. `Transaction` Schema (Ledger)
-- `fromUser` & `toUser`
-- `request` (Ref to Request)
-- `type`: `['SkillCredit', 'UPI_Payment']`
-- `amount` *(Number)*
-- `status`: `['Pending', 'Completed', 'Verified', 'Disputed']`
-- `utrNumber`, `paidAt`, `verifiedAt`, `note`
+Main fields include:
+- Name
+- Email
+- Password
+- Avatar
+- Bio
+- Location
+- Skills offered
+- Skills wanted
+- UPI ID
+- Hourly reference rate
+- SkillCredits balance
+- Rating and review count
+
+### 2. Request
+Stores skill exchange requests and session information.
+
+Main fields include:
+- Sender
+- Receiver
+- Skill
+- Request status
+- Exchange type
+- Agreed amount
+- Payment status
+- Payment details
+- Completion confirmations
+
+### 3. Transaction
+Maintains payment and SkillCredits transaction records.
+
+Main fields include:
+- From user
+- To user
+- Related request
+- Transaction type
+- Amount
+- Transaction status
+- UTR number
+- Payment date
+- Verification date
+
+---
+
+## 💬 Real-Time Communication
+
+SkillSwap uses Socket.io to support real-time communication between users.
+
+| Event | Purpose |
+|---|---|
+| `join_room` | Allows users to join a private session room. |
+| `send_message` | Sends a message to another participant. |
+| `receive_message` | Receives messages in the session room. |
+| `typing` | Sends typing status. |
+| `user_typing` | Displays the other user's typing status. |
 
 ---
 
 ## 🔌 API Endpoints Reference
 
-### 🔐 Authentication (`/api/auth`)
-| Method | Endpoint | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/register` | Register new account (awards 5 credits) | ❌ |
-| `POST` | `/login` | Authenticate user & receive JWT token | ❌ |
-| `GET` | `/me` | Get current logged-in user profile | ✅ |
-| `PUT` | `/profile` | Update profile, bio, UPI ID, and base rate | ✅ |
+The backend provides REST API endpoints for the platform's main operations.
 
-### 📚 Skills (`/api/skills`)
-| Method | Endpoint | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | Get all skills (supports search, category, location) | ❌ |
-| `GET` | `/my` | Get skills created by current user | ✅ |
-| `POST` | `/` | Create a new skill listing | ✅ |
-| `DELETE`| `/:id` | Delete a skill listing | ✅ |
+### Authentication – `/api/auth`
 
-### 🤝 Requests & Sessions (`/api/requests`)
-| Method | Endpoint | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/` | Send swap request with exchangeType & amount | ✅ |
-| `GET` | `/` | Get user's incoming and outgoing requests | ✅ |
-| `GET` | `/:id` | Get request and session details by ID | ✅ |
-| `PUT` | `/:id` | Accept or reject a swap request | ✅ |
-| `POST` | `/:id/complete` | Dual-confirmation mark complete handler | ✅ |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new account. |
+| POST | `/login` | Authenticate a user. |
+| GET | `/me` | Get the current user profile. |
+| PUT | `/profile` | Update user profile information. |
 
-### 💳 Payments & Wallet (`/api/payments` & `/api/wallet`)
-| Method | Endpoint | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/wallet/balance`| Get balance and last 20 ledger transactions | ✅ |
-| `POST` | `/payments/submit-utr` | Learner submits 12-digit UPI UTR | ✅ |
-| `POST` | `/payments/confirm-receipt` | Mentor verifies and settles payment | ✅ |
-| `POST` | `/payments/reject-utr` | Mentor rejects invalid UTR with reason | ✅ |
-| `POST` | `/payments/settle-credits` | Atomic SkillCredit transfer lock | ✅ |
+### Skills – `/api/skills`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve available skills. |
+| GET | `/my` | Retrieve the current user's skills. |
+| POST | `/` | Create a skill listing. |
+| DELETE | `/:id` | Delete a skill listing. |
+
+### Requests – `/api/requests`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Create a skill exchange request. |
+| GET | `/` | Retrieve user requests. |
+| GET | `/:id` | Retrieve request details. |
+| PUT | `/:id` | Accept or reject a request. |
+| POST | `/:id/complete` | Confirm session completion. |
+
+### Payments and Wallet
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/wallet/balance` | Retrieve wallet balance and transactions. |
+| POST | `/payments/submit-utr` | Submit a UPI transaction reference. |
+| POST | `/payments/confirm-receipt` | Verify payment receipt. |
+| POST | `/payments/reject-utr` | Reject an invalid UTR reference. |
+| POST | `/payments/settle-credits` | Process SkillCredits settlement. |
+
+For implementation-specific details, refer to the backend source code.
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- **Node.js** v18.0.0 or higher
-- **npm** or **yarn**
-- **MongoDB** instance (Local or Atlas)
+Follow these instructions to run SkillSwap locally.
 
-### 1. Clone the repository
+### Prerequisites
+
+Install the following:
+
+- Node.js 18 or higher
+- npm
+- MongoDB local installation or MongoDB Atlas account
+- Git
+- Code editor such as Visual Studio Code
+
+### Step 1: Clone the Repository
+
 ```bash
-git clone https://github.com/kaushik-53/SkillSwap.git
+git clone https://github.com/Jashwanthankari/SkillSwap.git
 cd SkillSwap
 ```
 
-### 2. Configure & Start Backend
+### Step 2: Configure the Backend
+
+Open a terminal in the project directory.
+
+Navigate to the server folder:
+
 ```bash
 cd server
+```
+
+Install backend dependencies:
+
+```bash
 npm install
 ```
 
-Create `.env` in `server/`:
+Create a `.env` file inside the `server` folder.
+
+Copy the configuration from `server/.env.example` and add your own values.
+
+Example:
+
 ```env
 PORT=5000
 NODE_ENV=development
-MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/skillswap?retryWrites=true&w=majority
-JWT_SECRET=your_super_secret_jwt_key
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
+
 CLIENT_URL=http://localhost:5173
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+EMAIL_USER=
+EMAIL_PASS=
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+RESEND_API_KEY=
 ```
 
-Run server:
+Start the backend:
+
 ```bash
 npm run dev
 ```
 
-### 3. Configure & Start Frontend
+The backend will run at:
+
+`http://localhost:5000`
+
+### Step 3: Configure the Frontend
+
+Open another terminal.
+
+Navigate to the client folder from the project root:
+
 ```bash
-cd ../client
+cd client
+```
+
+Install frontend dependencies:
+
+```bash
 npm install
 ```
 
-Create `.env` in `client/`:
+Create a `.env` file inside the `client` folder.
+
+Copy the configuration from `client/.env.example`.
+
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-Run client:
+Start the frontend:
+
 ```bash
 npm run dev
 ```
 
-Open your browser at **`http://localhost:5173`**.
+The frontend will run at:
+
+`http://localhost:5173`
+
+Open the URL in your browser to access SkillSwap.
 
 ---
 
 ## 🔐 Environment Variables
 
-### Backend (`server/.env`)
-| Variable | Required | Description |
-| :--- | :---: | :--- |
-| `PORT` | ❌ | Server port (default: 5000) |
-| `NODE_ENV` | ❌ | Environment mode (`development` / `production`) |
-| `MONGO_URI` | ✅ | MongoDB connection string |
-| `JWT_SECRET` | ✅ | Secret key for JWT signing |
-| `CLIENT_URL` | ✅ | Allowed frontend origin for CORS and WebSockets |
-| `CLOUDINARY_*` | ❌ | Cloudinary credentials for permanent avatar storage |
+### Backend – `server/.env`
 
-### Frontend (`client/.env`)
-| Variable | Required | Description |
-| :--- | :---: | :--- |
-| `VITE_API_URL` | ✅ | Base URL of the backend API (e.g. `http://localhost:5000` or production URL) |
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port. |
+| `NODE_ENV` | Application environment. |
+| `MONGO_URI` | MongoDB connection string. |
+| `JWT_SECRET` | Secret key used for JWT authentication. |
+| `CLIENT_URL` | Frontend URL allowed by the backend. |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID. |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret. |
+| `EMAIL_USER` | Email account used for email services. |
+| `EMAIL_PASS` | Email account app password. |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name. |
+| `CLOUDINARY_API_KEY` | Cloudinary API key. |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret. |
+| `RESEND_API_KEY` | Resend email service API key. |
+
+### Frontend – `client/.env`
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API base URL. |
+
+**Security:** Never upload `.env` files containing real passwords, API keys, database credentials, or secret tokens to GitHub.
 
 ---
 
 ## 🌐 Production Deployment
 
-### 1. Backend on [Render](https://render.com)
-1. Create a new **Web Service** connected to your repository.
-2. Set **Root Directory**: `server`
-3. Set **Build Command**: `npm install`
-4. Set **Start Command**: `npm start`
-5. Add Environment Variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` *(your Vercel URL)*.
+SkillSwap can be deployed using Render for the backend and Vercel for the frontend.
 
-### 2. Frontend on [Vercel](https://vercel.com)
-1. Import the Git repository in Vercel.
-2. Set **Root Directory**: `client`
-3. Set **Build Command**: `npm run build`
-4. Set **Output Directory**: `dist`
-5. Add Environment Variable:
-   - `VITE_API_URL` = `https://<your-render-app>.onrender.com`
+### Backend Deployment – Render
+
+1. Create an account on [Render](https://render.com/).
+2. Create a new Web Service.
+3. Connect your GitHub repository.
+4. Set the root directory to `server`.
+5. Set the build command to:
+
+```bash
+npm install
+```
+
+6. Set the start command to:
+
+```bash
+npm start
+```
+
+7. Configure the required backend environment variables.
+8. Set `CLIENT_URL` to your deployed frontend URL.
+
+### Frontend Deployment – Vercel
+
+1. Create an account on [Vercel](https://vercel.com/).
+2. Import your GitHub repository.
+3. Set the root directory to `client`.
+4. Set the build command to:
+
+```bash
+npm run build
+```
+
+5. Set the output directory to:
+
+```text
+dist
+```
+
+6. Add the environment variable:
+
+```env
+VITE_API_URL=https://your-render-backend-url
+```
+
+7. Deploy the frontend.
+
+Make sure the backend CORS configuration allows the deployed frontend URL.
 
 ---
 
-## 🤝 Contributing & License
+## 🔮 Future Enhancements
 
-Contributions are always welcome!
-1. Fork the repo.
-2. Create your feature branch (`git checkout -b feature/NewFeature`).
-3. Commit your changes (`git commit -m 'Add NewFeature'`).
-4. Push to the branch (`git push origin feature/NewFeature`).
+Possible future improvements include:
+
+- Advanced skill recommendation system.
+- Improved mentor matching.
+- Enhanced user verification.
+- More detailed learning progress tracking.
+- Advanced analytics for skill exchange activity.
+- Additional communication features.
+- Mobile application support.
+
+---
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+1. Fork the repository.
+2. Create a new feature branch.
+
+```bash
+git checkout -b feature/NewFeature
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "Add NewFeature"
+```
+
+4. Push the branch.
+
+```bash
+git push origin feature/NewFeature
+```
+
 5. Open a Pull Request.
 
-Distributed under the **MIT License**. See `LICENSE` for more details.
+---
+
+## 👨‍💻 Author
+
+**Jashwanth Ankadi**
+
+GitHub: https://github.com/Jashwanthankadi
+
+LinkedIn: https://www.linkedin.com/in/jashwanth-ankadi-496a0832b/
 
 ---
 
 <div align="center">
 
-Made with ❤️ for collaborative learning by the **SkillSwap Community**
+### ⚡ SkillSwap
+
+**Share Your Skills. Learn from Others. Grow Together.**
+
+Made with ❤️ for collaborative learning.
 
 </div>
